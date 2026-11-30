@@ -19,9 +19,7 @@ export interface StorageService {
   removeFavorite(fusionId: string): Promise<void>;
 }
 
-export const STORAGE_SERVICE = new InjectionToken<StorageService>(
-  'PokéFusion storage service',
-);
+export const STORAGE_SERVICE = new InjectionToken<StorageService>('PokéFusion storage service');
 
 type StoredPokemon = Omit<Pokemon, 'moves'> & { moves?: string[] };
 type StoredPokemonFusion = Omit<
@@ -43,11 +41,7 @@ function isStringArray(value: unknown): value is string[] {
 }
 
 function isPokemonStat(value: unknown): value is PokemonStat {
-  return (
-    isRecord(value) &&
-    typeof value['name'] === 'string' &&
-    typeof value['value'] === 'number'
-  );
+  return isRecord(value) && typeof value['name'] === 'string' && typeof value['value'] === 'number';
 }
 
 function isStoredPokemon(value: unknown): value is StoredPokemon {
@@ -103,10 +97,7 @@ export class FirestoreStorageService implements StorageService {
   getFavorites(): Observable<PokemonFusion[]> {
     return defer(() => from(this.getAuthenticatedUser())).pipe(
       switchMap((user) => {
-        const favoritesRef = collection(
-          this.firestore,
-          `users/${user.uid}/favorites`,
-        );
+        const favoritesRef = collection(this.firestore, `users/${user.uid}/favorites`);
         const favoritesQuery = query(favoritesRef, orderBy('createdAt', 'desc'));
         return collectionData(favoritesQuery);
       }),
@@ -116,10 +107,7 @@ export class FirestoreStorageService implements StorageService {
 
   async saveFavorite(fusion: PokemonFusion): Promise<void> {
     const user = await this.getAuthenticatedUser();
-    const fusionDocRef = doc(
-      this.firestore,
-      `users/${user.uid}/favorites/${fusion.id}`,
-    );
+    const fusionDocRef = doc(this.firestore, `users/${user.uid}/favorites/${fusion.id}`);
 
     await setDoc(fusionDocRef, {
       ...fusion,
@@ -129,21 +117,19 @@ export class FirestoreStorageService implements StorageService {
 
   async removeFavorite(fusionId: string): Promise<void> {
     const user = await this.getAuthenticatedUser();
-    const fusionDocRef = doc(
-      this.firestore,
-      `users/${user.uid}/favorites/${fusionId}`,
-    );
+    const fusionDocRef = doc(this.firestore, `users/${user.uid}/favorites/${fusionId}`);
     await deleteDoc(fusionDocRef);
   }
 
   private getAuthenticatedUser(): Promise<User> {
     if (!this.signInPromise) {
-      this.signInPromise = firstValueFrom(authState(this.auth)).then(async (user) => {
-        if (user) {
-          return user;
-        }
-        return (await signInAnonymously(this.auth)).user;
-      })
+      this.signInPromise = firstValueFrom(authState(this.auth))
+        .then(async (user) => {
+          if (user) {
+            return user;
+          }
+          return (await signInAnonymously(this.auth)).user;
+        })
         .finally(() => {
           this.signInPromise = null;
         });

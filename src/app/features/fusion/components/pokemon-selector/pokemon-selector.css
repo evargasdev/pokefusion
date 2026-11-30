@@ -13,7 +13,7 @@
   border-top: 3px solid #203c28;
   border-bottom: 3px solid #203c28;
   background: #91aa70;
-  content: "";
+  content: '';
   transform: translateY(-50%);
 }
 

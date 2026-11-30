@@ -15,10 +15,7 @@ function getRequiredFirebaseValue(name: string, value: string | undefined): stri
 
 function getFirebaseConfig(): FirebaseOptions {
   return {
-    apiKey: getRequiredFirebaseValue(
-      'NG_APP_FIREBASE_API_KEY',
-      _NGX_ENV_.NG_APP_FIREBASE_API_KEY,
-    ),
+    apiKey: getRequiredFirebaseValue('NG_APP_FIREBASE_API_KEY', _NGX_ENV_.NG_APP_FIREBASE_API_KEY),
     authDomain: getRequiredFirebaseValue(
       'NG_APP_FIREBASE_AUTH_DOMAIN',
       _NGX_ENV_.NG_APP_FIREBASE_AUTH_DOMAIN,
@@ -35,10 +32,7 @@ function getFirebaseConfig(): FirebaseOptions {
       'NG_APP_FIREBASE_MESSAGING_SENDER_ID',
       _NGX_ENV_.NG_APP_FIREBASE_MESSAGING_SENDER_ID,
     ),
-    appId: getRequiredFirebaseValue(
-      'NG_APP_FIREBASE_APP_ID',
-      _NGX_ENV_.NG_APP_FIREBASE_APP_ID,
-    ),
+    appId: getRequiredFirebaseValue('NG_APP_FIREBASE_APP_ID', _NGX_ENV_.NG_APP_FIREBASE_APP_ID),
   };
 }
 

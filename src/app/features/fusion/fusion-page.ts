@@ -64,10 +64,7 @@ export class FusionPage {
     this.loadFavorites();
   }
 
-  async selectPokemon(
-    slot: 'first' | 'second' | 'third',
-    name: string,
-  ): Promise<void> {
+  async selectPokemon(slot: 'first' | 'second' | 'third', name: string): Promise<void> {
     const normalizedName = name.trim().toLowerCase();
     const requestId = ++this.requestIds[slot];
     const selectedSignal = this.pokemonBySlot[slot];

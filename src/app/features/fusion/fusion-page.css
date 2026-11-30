@@ -146,7 +146,10 @@
   font-weight: 900;
   letter-spacing: 0.06em;
   cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    opacity 0.15s ease;
 }
 
 .create-button:not(:disabled):hover {
@@ -198,7 +201,7 @@
   border-right: 3px solid #203c28;
   border-left: 3px solid #203c28;
   background: #91aa70;
-  content: "";
+  content: '';
   transform: translateX(-50%);
 }
 
@@ -258,7 +261,7 @@ app-favorites-list {
     width: 0.55rem;
     border: 2px solid #203c28;
     background: #96ae72;
-    content: "";
+    content: '';
     box-shadow: inset 2px 0 #b8cb91;
   }
 
