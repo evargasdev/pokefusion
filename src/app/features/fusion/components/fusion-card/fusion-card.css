@@ -1,0 +1,265 @@
+.fusion-card {
+  display: grid;
+  grid-template-columns: minmax(15rem, 0.8fr) minmax(0, 1.4fr);
+  align-items: center;
+  gap: 1rem 2rem;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 3px solid #203c28;
+  background: #f2f3dc;
+  box-shadow: 6px 6px 0 #203c28;
+  min-width: 0;
+  text-align: left;
+}
+
+header {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.45rem;
+}
+
+.result-identity,
+.result-details {
+  min-width: 0;
+}
+
+.result-identity {
+  text-align: center;
+}
+
+.eyebrow,
+.output-code,
+.result-name > span,
+.trait-label,
+.stats-heading {
+  color: #526e48;
+  font-size: 0.58rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.output-code {
+  margin: 0.3rem 0 0;
+  color: #748763;
+  font-size: 0.52rem;
+}
+
+.favorite-button {
+  min-height: 2rem;
+  padding: 0.4rem 0.55rem;
+  border: 2px solid #315339;
+  border-radius: 0;
+  background: #e3eacc;
+  color: #294a31;
+  font-size: 0.58rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.refusion-button {
+  min-height: 2rem;
+  padding: 0.4rem 0.55rem;
+  border: 2px solid #315339;
+  background: #d4e3b4;
+  color: #294a31;
+  font-size: 0.58rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.refusion-button:focus-visible {
+  outline: 3px solid #a48b25;
+  outline-offset: 2px;
+}
+
+.favorite-button.is-favorite {
+  background: #e7d77f;
+}
+
+.favorite-button:focus-visible {
+  outline: 3px solid #a48b25;
+  outline-offset: 2px;
+}
+
+.fusion-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.7rem 0;
+  border: 2px solid #9daf81;
+  background: #e5edcf;
+}
+
+.fusion-art img {
+  width: min(28%, 6rem);
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.fusion-plus {
+  color: #4f7045;
+  font-weight: 900;
+}
+
+.result-name {
+  margin-top: 0.6rem;
+}
+
+.result-name h2 {
+  margin: 0.15rem 0 0;
+  color: #203c28;
+  font-size: clamp(1.3rem, 4vw, 2rem);
+  font-weight: 950;
+  text-transform: capitalize;
+  overflow-wrap: anywhere;
+}
+
+.parent-names {
+  margin: 0.35rem 0 0;
+  color: #718263;
+  font-size: 0.58rem;
+  text-transform: capitalize;
+}
+
+.parent-names span {
+  padding: 0 0.2rem;
+  color: #597a4b;
+}
+
+.result-traits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid #a5b58c;
+  border-bottom: 1px solid #a5b58c;
+}
+
+.trait {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.type-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.type-chip {
+  padding: 0.2rem 0.4rem;
+  border: 1px solid #91a47a;
+  background: #dce8c5;
+  color: #304c33;
+  font-size: 0.57rem;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.ability {
+  color: #334e35;
+  font-size: 0.7rem;
+  font-weight: 750;
+  text-transform: capitalize;
+}
+
+.move-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  color: #334e35;
+  font-size: 0.65rem;
+  text-transform: capitalize;
+}
+
+.move-list span {
+  padding: 0.2rem 0.4rem;
+  border: 1px solid #91a47a;
+  background: #dce8c5;
+}
+
+.stats-heading {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.75rem 0 0.55rem;
+  font-size: 0.52rem;
+}
+
+.stats-heading span:last-child {
+  color: #819072;
+  font-weight: 700;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem 1.25rem;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: minmax(6rem, 0.8fr) 2rem minmax(4rem, 1fr);
+  align-items: center;
+  gap: 0.4rem;
+  color: #40563a;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+}
+
+.stat-row strong {
+  color: #203c28;
+  text-align: right;
+}
+
+.stat-track {
+  height: 0.45rem;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #7f946c;
+  background: #e4ebd0;
+}
+
+.stat-track span {
+  display: block;
+  height: 100%;
+  background: #6f9c57;
+}
+
+@media (max-width: 720px) {
+  .fusion-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  header {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .result-traits {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 520px) {
+  .stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .result-traits {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

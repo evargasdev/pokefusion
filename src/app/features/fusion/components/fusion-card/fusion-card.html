@@ -1,0 +1,105 @@
+@if (fusion(); as result) {
+  <article class="fusion-card">
+    <header>
+      <div>
+        <span class="eyebrow">MÓDULO DE SALIDA</span>
+      </div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="refusion-button"
+          (click)="refusion.emit()"
+        >
+          REFUSIONAR EN ORDEN ALEATORIO
+        </button>
+        <button
+          type="button"
+          class="favorite-button"
+          [class.is-favorite]="isFavorite()"
+          [attr.aria-label]="isFavorite() ? 'Quitar de favoritos' : 'Guardar en favoritos'"
+          (click)="favoriteToggle.emit()"
+        >
+          {{ isFavorite() ? '★ GUARDADA' : '☆ FAVORITO' }}
+        </button>
+      </div>
+    </header>
+
+    <div class="result-identity">
+      <div class="fusion-art" aria-label="Pokémon que forman la fusión">
+        @if (result.firstPokemon.image) {
+          <img [src]="result.firstPokemon.image" [alt]="result.firstPokemon.name" />
+        }
+        <span class="fusion-plus" aria-hidden="true">+</span>
+        @if (result.secondPokemon.image) {
+          <img [src]="result.secondPokemon.image" [alt]="result.secondPokemon.name" />
+        }
+        <span class="fusion-plus" aria-hidden="true">+</span>
+        @if (result.thirdPokemon.image) {
+          <img [src]="result.thirdPokemon.image" [alt]="result.thirdPokemon.name" />
+        }
+      </div>
+
+      <div class="result-name">
+        <span>RESULTADO</span>
+        <h2>{{ result.name }}</h2>
+      </div>
+      <p class="parent-names">
+        {{ result.firstPokemon.name }} <span aria-hidden="true">+</span>
+        {{ result.secondPokemon.name }} <span aria-hidden="true">+</span>
+        {{ result.thirdPokemon.name }}
+      </p>
+    </div>
+
+    <div class="result-details">
+      <div class="result-traits">
+        <div class="trait">
+          <span class="trait-label">TIPO</span>
+          <div class="type-list" aria-label="Tipos de la fusión">
+            @for (type of result.types; track type) {
+              <span class="type-chip">{{ type }}</span>
+            }
+          </div>
+        </div>
+        <div class="trait">
+          <span class="trait-label">HABILIDAD</span>
+          <span class="ability">{{ result.abilities }}</span>
+        </div>
+        <div class="trait">
+          <span class="trait-label">4 ATAQUES DEL SEGUNDO POKÉMON</span>
+          <div class="move-list">
+            @for (move of result.moves; track move) {
+              <span>{{ move }}</span>
+            } @empty {
+              <span>Sin movimientos disponibles</span>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-panel">
+        <div class="stats-heading">
+          <span>STATS RESULTANTES</span>
+          <span>PROMEDIO DE LOS TRES</span>
+        </div>
+        <div class="stats">
+          @for (stat of result.stats; track stat.name) {
+            <div class="stat-row">
+              <span>{{ stat.name }}</span>
+              <strong>{{ stat.value }}</strong>
+              <div
+                class="stat-track"
+                role="meter"
+                [attr.aria-label]="stat.name"
+                [attr.aria-valuenow]="stat.value"
+                aria-valuemin="0"
+                aria-valuemax="200"
+              >
+                <span [style.width.%]="(stat.value / 200) * 100"></span>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </article>
+}
