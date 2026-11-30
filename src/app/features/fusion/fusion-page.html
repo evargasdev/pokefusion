@@ -1,0 +1,101 @@
+<main class="page-shell">
+  <header class="hero">
+    <h1>POKE<span>FUSIONADOR</span></h1>
+    <p>Conecta tres Pokémon y descubre qué saldrá del laboratorio.</p>
+  </header>
+
+  <div class="content-grid">
+    <section class="builder panel" aria-labelledby="builder-title">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">CÁMARA DE FUSIÓN</span>
+          <h2 id="builder-title">Selecciona los Pokémon</h2>
+        </div>
+      </div>
+
+      <div class="builder-actions">
+        <button
+          type="button"
+          class="randomize-button"
+          [disabled]="loadingNames() || loadingPokemon()"
+          (click)="randomizeTeam()"
+        >
+          ALEATORIZAR EQUIPO KANTO
+        </button>
+        <span>Elige tres Pokémon distintos al azar entre los primeros 151.</span>
+      </div>
+
+      <div class="selectors">
+        <app-pokemon-selector
+          inputId="pokemon-one"
+          listId="pokemon-options-one"
+          label="Primer Pokémon"
+          [options]="pokemonNames()"
+          [selectedPokemon]="firstPokemon()"
+          (selectionChange)="selectPokemon('first', $event)"
+        />
+        <app-pokemon-selector
+          inputId="pokemon-two"
+          listId="pokemon-options-two"
+          label="Segundo Pokémon"
+          [options]="pokemonNames()"
+          [selectedPokemon]="secondPokemon()"
+          (selectionChange)="selectPokemon('second', $event)"
+        />
+        <app-pokemon-selector
+          inputId="pokemon-three"
+          listId="pokemon-options-three"
+          label="Tercer Pokémon"
+          [options]="pokemonNames()"
+          [selectedPokemon]="thirdPokemon()"
+          (selectionChange)="selectPokemon('third', $event)"
+        />
+      </div>
+
+      @if (loadingNames()) {
+        <p class="notice" role="status">INICIANDO POKÉDEX...</p>
+      }
+      @if (errorMessage()) {
+        <p class="error-message" role="alert">{{ errorMessage() }}</p>
+      }
+      <button type="button" class="create-button" [disabled]="!canFuse()" (click)="createFusion()">
+        @if (loadingPokemon()) {
+          CARGANDO DATOS...
+        } @else {
+          ACTIVAR FUSIONADOR <span aria-hidden="true">▶</span>
+        }
+      </button>
+    </section>
+
+    <section
+      class="result-area"
+      aria-live="polite"
+      aria-atomic="true"
+      aria-label="Resultado de la fusión"
+    >
+      @if (fusion(); as result) {
+        <app-fusion-card
+          [fusion]="result"
+          [isFavorite]="isCurrentFavorite()"
+          (favoriteToggle)="toggleFavorite()"
+          (refusion)="refuseInRandomOrder()"
+        />
+      } @else {
+        <div class="empty-result">
+          <div class="empty-orbit" aria-hidden="true"><span>?</span></div>
+          <span class="eyebrow">MÓDULO DE SALIDA</span>
+          <h2>ESPERANDO SEÑAL</h2>
+          <p>Elige tres Pokémon y activa el fusionador para ver el resultado, sus tipos y sus nuevos stats.</p>
+        </div>
+      }
+    </section>
+
+    <app-favorites-list
+      [favorites]="favorites()"
+      [loading]="loadingFavorites()"
+      (select)="restoreFavorite($event)"
+      (remove)="removeFavorite($event)"
+    />
+  </div>
+  <footer><span aria-hidden="true">◆</span> DATOS DE LA POKÉDEX · POKÉAPI</footer>
+</main>
