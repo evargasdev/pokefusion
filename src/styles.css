@@ -1,3 +1,103 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+:root {
+  color-scheme: light;
+  font-family: 'Pixelify Sans', ui-sans-serif, system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  background: #edf2d8;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background-color: #edf2d8;
+  background-image:
+    linear-gradient(45deg, #e5edcf 25%, transparent 25%, transparent 75%, #e5edcf 75%),
+    linear-gradient(45deg, #e5edcf 25%, transparent 25%, transparent 75%, #e5edcf 75%);
+  background-position:
+    0 0,
+    12px 12px;
+  background-size: 24px 24px;
+}
+button,
+input {
+  font: inherit;
+}
+a:focus-visible {
+  outline: 3px solid #8a5700;
+  outline-offset: 3px;
+}
+
+.page-shell .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: inherit;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+.page-shell .wordmark-mark {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 2px solid #142b1b;
+  background: #e4d878;
+  box-shadow: 3px 3px 0 #142b1b;
+  font-size: 0.7rem;
+}
+
+.page-shell .hero-tag {
+  float: right;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid #526f4a;
+  background: #dce9c8;
+  color: #28432c;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.page-shell .status-light {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.35rem;
+  border: 1px solid #26442e;
+  border-radius: 50%;
+  background: #7cc47a;
+  box-shadow: 0 0 0 2px #c5ddb1;
+}
+
+.page-shell .hero h1 span {
+  color: #527b43;
+}
+.page-shell .hero p {
+  margin: 0;
+  color: #50644d;
+  font-size: 0.95rem;
+}
+.page-shell footer {
+  padding-top: 1.5rem;
+  color: #66775a;
+  font-size: 0.63rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+@media (max-width: 719px) {
+  .page-shell .hero-tag {
+    max-width: 48%;
+    font-size: 0.55rem;
+    text-align: right;
+  }
+}
