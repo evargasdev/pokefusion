@@ -1,0 +1,53 @@
+<article class="selector-card">
+  <div class="card-heading">
+    <span class="slot-number">{{ label() }}</span>
+    <span class="slot-led" [class.is-active]="selectedPokemon()" aria-hidden="true"></span>
+  </div>
+  <label [for]="inputId()">Pokémon</label>
+  <input
+    [id]="inputId()"
+    type="search"
+    [attr.list]="listId()"
+    [value]="selectedPokemon()?.name ?? ''"
+    [placeholder]="placeholder()"
+    autocomplete="off"
+    (change)="selectionChange.emit(inputValue($event))"
+    (keydown.enter)="selectionChange.emit(inputValue($event))"
+  />
+  <datalist [id]="listId()">
+    @for (name of options(); track name) {
+      <option [value]="name"></option>
+    }
+  </datalist>
+
+  @if (selectedPokemon(); as pokemon) {
+    <div class="selected-pokemon">
+      <div class="pokemon-portrait">
+        @if (pokemon.image) {
+          <img [src]="pokemon.image" [alt]="pokemon.name" />
+        }
+      </div>
+      <div class="pokemon-details">
+        <strong>{{ pokemon.name }}</strong>
+        <span class="pokemon-number">N.º {{ pokemon.id.toString().padStart(3, '0') }}</span>
+        <div class="detail-group">
+          <span class="detail-label">TIPO</span>
+          <div class="chips">
+            @for (type of pokemon.types; track type) {
+              <span class="type-chip">{{ type }}</span>
+            }
+          </div>
+        </div>
+        <div class="detail-group">
+          <span class="detail-label">HABILIDAD</span>
+          <span class="ability">{{ pokemon.abilities[0] ?? '—' }}</span>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="pokemon-placeholder" aria-hidden="true">
+      <span>?</span>
+      <small>SEÑAL VACÍA</small>
+    </div>
+  }
+</article>
