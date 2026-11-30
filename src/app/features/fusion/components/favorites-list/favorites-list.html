@@ -1,0 +1,52 @@
+<section class="favorites" aria-labelledby="favorites-title">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">SISTEMA DE ALMACENAMIENTO</span>
+      <h2 id="favorites-title">PC · FAVORITOS</h2>
+    </div>
+    <span class="count">{{ favorites().length }} <span>FUSIONES</span></span>
+  </div>
+
+  <div class="pc-screen">
+    <ul class="shelf-grid">
+      @if (loading()) {
+        <li class="empty-state" role="status">CARGANDO FAVORITOS...</li>
+      } @else {
+        @for (favorite of favorites(); track favorite.id; let index = $index) {
+          <li class="shelf-slot">
+            <button
+              type="button"
+              class="favorite-entry"
+              [attr.aria-label]="'Abrir fusión ' + favorite.name"
+              [title]="favorite.name"
+              (click)="select.emit(favorite)"
+            >
+              <span class="slot-index">{{ (index + 1).toString().padStart(2, '0') }}</span>
+              @if (favorite.firstPokemon.image) {
+                <img [src]="favorite.firstPokemon.image" alt="" />
+              } @else {
+                <span class="missing-art" aria-hidden="true">?</span>
+              }
+              <span class="favorite-name">{{ favorite.name }}</span>
+            </button>
+            <button
+              type="button"
+              class="remove-button"
+              [attr.aria-label]="'Eliminar ' + favorite.name + ' de favoritos'"
+              (click)="remove.emit(favorite.id)"
+            >
+              ×
+            </button>
+          </li>
+        } @empty {
+          <li class="empty-state">NO HAY FUSIONES GUARDADAS</li>
+        }
+      }
+    </ul>
+  </div>
+  <div class="pc-footer" aria-hidden="true">
+    <span>BOX 01</span>
+    <span class="connection-lights"><i></i><i></i><i></i></span>
+    <span>SELECT · ABRIR</span>
+  </div>
+</section>
